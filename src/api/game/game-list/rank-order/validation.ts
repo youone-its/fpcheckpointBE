@@ -1,6 +1,7 @@
 // FILE LOCATION: src/api/game/game-list/rank-order/validation.ts
 // PURPOSE: Zod validation schemas for Rank Order game
 
+/* eslint-disable @typescript-eslint/naming-convention */
 import { z } from 'zod';
 
 const RankOrderItemSchema = z.object({
@@ -18,22 +19,27 @@ export const CreateRankOrderSchema = z.object({
     .min(2, 'At least 2 items are required')
     .max(20, 'Maximum 20 items allowed')
     .refine(
-      (items) => {
-        const orders = items.map((item) => item.correctOrder);
+      items => {
+        const orders = items.map(item => item.correctOrder);
         const uniqueOrders = new Set(orders);
+
         return uniqueOrders.size === orders.length;
       },
-      { message: 'Each item must have a unique order number' }
+      { message: 'Each item must have a unique order number' },
     )
     .refine(
-      (items) => {
-        const orders = items.map((item) => item.correctOrder).sort((a, b) => a - b);
-        for (let i = 0; i < orders.length; i++) {
-          if (orders[i] !== i + 1) return false;
+      items => {
+        const orders = items
+          .map(item => item.correctOrder)
+          .sort((a, b) => a - b);
+
+        for (const [index, order] of orders.entries()) {
+          if (order !== index + 1) return false;
         }
+
         return true;
       },
-      { message: 'Order numbers must be sequential starting from 1' }
+      { message: 'Order numbers must be sequential starting from 1' },
     ),
   timeLimit: z.number().int().positive().optional(),
   showImages: z.boolean().default(false),

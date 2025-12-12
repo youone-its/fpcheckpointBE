@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client';
-import { ISubmitScore } from './sliding-puzzle.validation.js';
+
+import { type ISubmitScore } from './sliding-puzzle.validation.js';
 
 const prisma = new PrismaClient();
 

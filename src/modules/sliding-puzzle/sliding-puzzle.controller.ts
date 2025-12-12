@@ -1,44 +1,65 @@
-import { Request, Response, NextFunction } from 'express';
+import { type NextFunction, type Request, type Response } from 'express';
+
 import { SlidingPuzzleService } from './sliding-puzzle.service.js';
-import { ISubmitScore } from './sliding-puzzle.validation.js';
+import { type ISubmitScore } from './sliding-puzzle.validation.js';
 
 export class SlidingPuzzleController {
-  static async getAllPuzzles(req: Request, res: Response, next: NextFunction) {
+  static async getAllPuzzles(
+    request: Request,
+    response: Response,
+    next: NextFunction,
+  ) {
     try {
       const puzzles = await SlidingPuzzleService.getAllPuzzles();
-      res.json({ success: true, data: puzzles });
+      response.json({ success: true, data: puzzles });
     } catch (error) {
       next(error);
     }
   }
 
-  static async getPuzzleById(req: Request, res: Response, next: NextFunction) {
+  static async getPuzzleById(
+    request: Request,
+    response: Response,
+    next: NextFunction,
+  ) {
     try {
-      const puzzle = await SlidingPuzzleService.getPuzzleById(req.params.id);
-      res.json({ success: true, data: puzzle });
+      const puzzle = await SlidingPuzzleService.getPuzzleById(
+        request.params.id,
+      );
+      response.json({ success: true, data: puzzle });
     } catch (error) {
       next(error);
     }
   }
 
   static async submitScore(
-    req: Request<{ id: string }, {}, ISubmitScore>,
-    res: Response,
-    next: NextFunction
+    request: Request<{ id: string }, unknown, ISubmitScore>,
+    response: Response,
+    next: NextFunction,
   ) {
     try {
-      const score = await SlidingPuzzleService.submitScore(req.params.id, req.body);
-      res.json({ success: true, data: score });
+      const score = await SlidingPuzzleService.submitScore(
+        request.params.id,
+        request.body,
+      );
+      response.json({ success: true, data: score });
     } catch (error) {
       next(error);
     }
   }
 
-  static async getLeaderboard(req: Request, res: Response, next: NextFunction) {
+  static async getLeaderboard(
+    request: Request,
+    response: Response,
+    next: NextFunction,
+  ) {
     try {
-      const limit = parseInt(req.query.limit as string) || 10;
-      const leaderboard = await SlidingPuzzleService.getLeaderboard(req.params.id, limit);
-      res.json({ success: true, data: leaderboard });
+      const limit = Number.parseInt(request.query.limit as string) || 10;
+      const leaderboard = await SlidingPuzzleService.getLeaderboard(
+        request.params.id,
+        limit,
+      );
+      response.json({ success: true, data: leaderboard });
     } catch (error) {
       next(error);
     }
