@@ -10,6 +10,7 @@
     "build:binary": "bun build --compile --target bun --outfile server ./src/main.ts",
     "db:dev": "dotenv -e .env.development -- bun migrate:dev && bun seed:dev",
     "db:prod": "dotenv -e .env.production -- bun migrate:dev && bun seed:dev",
+    "dev": "dotenv -e .env.development -- bun run --watch src/main.ts",
     "docker:down:dev": "dotenv -e .env.development -- docker compose down",
     "docker:down:prod": "dotenv -e .env.production -- docker compose down",
     "docker:up:dev": "dotenv -e .env.development -- docker compose up -d",
@@ -32,8 +33,9 @@
   },
   "lint-staged": {
     "package.json": "bun sort:package",
-    "src/**/*.ts": [
-      "bun lint"
+    "src/**/*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
     ]
   },
   "dependencies": {
